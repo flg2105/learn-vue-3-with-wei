@@ -1,99 +1,25 @@
 <template>
-  <h1>{{ message }} </h1>
-  <hr />
-  <h1>number: {{ number }}</h1>
-  <hr />
-  <h1>doubleNum(50): {{ doubleNum(50) }}</h1>
-  <hr />
-  <h1>number * 2 = {{ number * 2 }}</h1>
-  <hr> /
-  <h1>{{ number > 150? 'number is greater than 150':'number is less than 150' }}</h1>
-  <hr />
-  <h1 v-text="number"></h1>
-  <hr />
-  <h1>{{ harry }}</h1>
-  <h1>{{ harry.name }}</h1>
-  <hr />
-  <h1>{{ hogwartsWizards }}</h1>
-  <h1>{{ hogwartsWizards[0] }}</h1>
-  <hr />
-  <h1>{{ rawHtml }}</h1>
-  <h1 v-text="rawHtml"></h1>
-  <h1 v-html="rawHtml"></h1>
+  <h1>{{ message }}</h1>
+  <p>
+    What has keys but can't open locks, space but no room, and you can enter but
+    can't go outside? What am I?
+  </p>
+
+  <button style="width: 200px" @click="showAnswer = !showAnswer">
+    {{ !showAnswer ? 'Show me the answer!' : 'Hide the answer!' }}
+  </button>
+
+  <div v-if="showAnswer">A keyboard.</div>
+
+  <div v-show="showAnswer">A keyboard.</div>
 </template>
 
 <script setup>
-let message = 'Hello, Vue!'
-let number = 50
+import { ref } from 'vue'
 
-function doubleNum(num) {
-  return num * 2
-}
+let message = ref('Hello, v-if!')
 
-let harry = {
-  
-  id: 1001,
-  name: 'Harry Potter',
-  house: 'Gryffindor',
-  age: 17,
-  wand: {
-    core: 'Phoenix feather',
-    wood: 'Holly'
-  }
-}
-
-const hogwartsWizards = [
-  {
-    id: 1001,
-    name: 'Harry Potter',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Phoenix feather',
-      wood: 'Holly'
-    }
-  },
-
-  {
-    id: 1002,
-    name: 'Hermione Granger',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Dragon heartstring',
-      wood: 'Vine'
-    }
-  },
-  
-
-  {
-    id: 1003,
-    name: 'Ron Weasley',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Unicorn Hiar',
-      wood: 'Willow'
-    },
-  },
-
-  {
-    id: 1004,
-    name: 'Draco Malfoy',
-    house: 'Slytherin',
-    age: 17,
-    wand: {
-      core: 'Dragon heartstring',
-      wood: 'Hawthorn'
-    } 
-  },
-]
-
-let rawHtml = '<span style="color: red">This should be red</span>'
-
-
+let showAnswer = ref(false)
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style scoped></style>
