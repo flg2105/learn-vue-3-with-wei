@@ -1,99 +1,44 @@
 <template>
-  <h1>{{ message }} </h1>
-  <hr />
-  <h1>number: {{ number }}</h1>
-  <hr />
-  <h1>doubleNum(50): {{ doubleNum(50) }}</h1>
-  <hr />
-  <h1>number * 2 = {{ number * 2 }}</h1>
-  <hr> /
-  <h1>{{ number > 150? 'number is greater than 150':'number is less than 150' }}</h1>
-  <hr />
-  <h1 v-text="number"></h1>
-  <hr />
-  <h1>{{ harry }}</h1>
-  <h1>{{ harry.name }}</h1>
-  <hr />
-  <h1>{{ hogwartsWizards }}</h1>
-  <h1>{{ hogwartsWizards[0] }}</h1>
-  <hr />
-  <h1>{{ rawHtml }}</h1>
-  <h1 v-text="rawHtml"></h1>
-  <h1 v-html="rawHtml"></h1>
+  <BlogPost v-for="post in posts" :key="post.id" v-bind="post" @delete-blog-post="processDeletion"></BlogPost>
 </template>
 
 <script setup>
-let message = 'Hello, Vue!'
-let number = 50
-
-function doubleNum(num) {
-  return num * 2
-}
-
-let harry = {
-  
-  id: 1001,
-  name: 'Harry Potter',
-  house: 'Gryffindor',
-  age: 17,
-  wand: {
-    core: 'Phoenix feather',
-    wood: 'Holly'
+import { ref } from 'vue';
+import BlogPost from './BlogPost.vue';
+let posts = ref([
+  {
+    id: 1,
+    blogPostTitle: 'What is a muggle in HP world?',
+    blogPostContent:
+      'A muggle is a person who lacks any sort of magical ability...'
+  },
+  {
+    id: 2,
+    blogPostTitle:
+      'HP and the Cursed Child Broadway production suspended until April',
+    blogPostContent:
+      'Adding to the earlier post, the Broadway production of Harry Potter and the Cursed Child has been...'
+  },
+  {
+    id: 3,
+    blogPostTitle: 'Potter DIY: Make Your Own “Harry Potter Puppet Pal”',
+    blogPostContent:
+      'We all remember those iconic YouTube videos of Harry and the gang and probably couldn’t get “The Mysterious...'
+  },
+  {
+    id: 4,
+    blogPostTitle: 'Fan Project Brings Life to “Harry Potter” in Translation',
+    blogPostContent:
+      'It’s no secret that the Harry Potter series is a global phenomenon, having been translated into over 80 languages to date....'
   }
+])
+
+function processDeletion(id) {
+  let index = posts.value.findIndex(item=>item.id == id)
+  posts.value.splice(index, 1)
 }
-
-const hogwartsWizards = [
-  {
-    id: 1001,
-    name: 'Harry Potter',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Phoenix feather',
-      wood: 'Holly'
-    }
-  },
-
-  {
-    id: 1002,
-    name: 'Hermione Granger',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Dragon heartstring',
-      wood: 'Vine'
-    }
-  },
-  
-
-  {
-    id: 1003,
-    name: 'Ron Weasley',
-    house: 'Gryffindor',
-    age: 17,
-    wand: {
-      core: 'Unicorn Hiar',
-      wood: 'Willow'
-    },
-  },
-
-  {
-    id: 1004,
-    name: 'Draco Malfoy',
-    house: 'Slytherin',
-    age: 17,
-    wand: {
-      core: 'Dragon heartstring',
-      wood: 'Hawthorn'
-    } 
-  },
-]
-
-let rawHtml = '<span style="color: red">This should be red</span>'
-
-
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 
 </style>
