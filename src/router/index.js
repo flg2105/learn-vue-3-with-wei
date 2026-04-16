@@ -4,6 +4,7 @@ import BlogPosts from '@/views/BlogPosts.vue'
 import BlogPost from '@/views/BlogPost.vue'
 import About from '@/views/About.vue'
 import BlogPostsGreeting from "@/views/BlogPostsGreeting.vue";
+import Ads from "@/views/Ads.vue";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -12,8 +13,11 @@ const router = createRouter({
         {path: '/blogPosts', name:'blogPosts', component: BlogPosts,
             redirect: {name: 'blogPostsGreeting'},
             children: [
-            {path: '', name: 'blogPostsGreeting', compoent: BlogPostsGreeting},
-            {path: '/blogPosts/:id(\\d+)', name:'blogPost', component: BlogPost}
+                {path: '', name: 'blogPostsGreeting', compoent: BlogPostsGreeting},
+                {path: '/blogPosts/:id(\\d+)', name:'blogPost', components: {
+                    default: BlogPost,
+                    sidebar: Ads, 
+                }, },
         ]},
         {path: '/about', name:'about', component: About}
         ,

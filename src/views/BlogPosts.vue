@@ -3,8 +3,9 @@
         <aside class="blog-post-list">
             <BlogPostsList></BlogPostsList>
         </aside>
-        <main class="blog-post-content">
-            <router-view></router-view>
+        <main class="blog-post-content-with-sidebar">
+            <router-view class="blog-post-content"></router-view>
+            <router-view name="sidebar"></router-view>
         </main>
     </div>
 </template>
@@ -21,8 +22,15 @@ import BlogPostsList from '@/components/BlogPostsList.vue';
     .blog-post-list {
         flex: 0 0 25%;
     }
-    .blog-post-content {
+    
+    .blog-post-content-with-sidebar {
+        display: flex;
         flex: 0 0 75%;
+    }
+
+    .blog-post-content {
+        flex: 1;
+        
     }
 }
 </style>
