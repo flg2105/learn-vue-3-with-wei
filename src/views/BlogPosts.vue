@@ -18,6 +18,7 @@ import BlogPostsList from '@/components/BlogPostsList.vue';
 <style lang="scss" scoped>
 .blog-posts-layout {
     display: flex;
+    width: 100%;
     gap: 1rem;
     .blog-post-list {
         flex: 0 0 25%;
@@ -30,7 +31,7 @@ import BlogPostsList from '@/components/BlogPostsList.vue';
 
     .blog-post-content {
         flex: 1;
-        
+
     }
 }
 </style>
