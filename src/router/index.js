@@ -5,27 +5,55 @@ import BlogPost from '@/views/BlogPost.vue'
 import About from '@/views/About.vue'
 import BlogPostsGreeting from "@/views/BlogPostsGreeting.vue";
 import Ads from "@/views/Ads.vue";
+import Login from "@/views/Login.vue";
+import MainLayout from "@/views/MainLayout.vue";
+import { isAuthenticated } from "@/apis/auth";
 
 const router = createRouter({
     history: createWebHistory(),
     routes: [
-        {path: '/', name:'home', component: Home},
+        {
+            path: '/',
+            name: 'mainLayout',
+            component: MainLayout,
+            redirect: {name: 'home'},
+            children: [
+                        {path: '/home', name:'home', component: Home, meta: {requiresAuth: false}},
         {path: '/blogPosts', name:'blogPosts', component: BlogPosts,
             redirect: {name: 'blogPostsGreeting'},
             children: [
-                {path: '', name: 'blogPostsGreeting', compoent: BlogPostsGreeting},
+                {path: '', name: 'blogPostsGreeting', compoent: BlogPostsGreeting, meta: {requiresAuth: false}},
                 {path: '/blogPosts/:id(\\d+)', name:'blogPost', components: {
                     default: BlogPost,
                     sidebar: Ads, 
-                }, },
+                }, meta: {requiresAuth: true}},
         ]},
-        {path: '/about', name:'about', component: About}
-        ,
+        {path: '/about', name:'about', component: About, meta:{requiresAuth: false}},                
+            ]
+        },
+        {
+            path:'/login',
+            name:'login',
+            component: Login,
+            meta: {requiresAuth: false}
+        },
         {path : '/:pathMatch(.*)*',
         name : 'notFound',
         compoent: NotFound,
+        meta: {requiresAuth: false}
     },
     ],
+})
+
+router.beforeEach((to, from) => {
+    console.log(from.name, '->', to.name)
+    if(to.meta.requiresAuth && !isAuthenticated.value) {
+        return {name: 'login', query: {redirect: to.fullPath}}
+    }
+}) 
+
+router.afterEach((to, from) => {
+    console.log(`Successfully navigate to : ${to.fullPath}`)
 })
 
 export default router
