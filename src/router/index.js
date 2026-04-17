@@ -20,6 +20,10 @@ const router = createRouter({
             children: [
                         {path: '/home', name:'home', component: Home, meta: {requiresAuth: false}},
         {path: '/blogPosts', name:'blogPosts', component: BlogPosts,
+            meta: {
+                enterAnimation: 'animate__animated animate__bounceIn',
+                leaveAnimation: 'animate__animated animate__bounceOut',
+            },
             redirect: {name: 'blogPostsGreeting'},
             children: [
                 {path: '', name: 'blogPostsGreeting', compoent: BlogPostsGreeting, meta: {requiresAuth: false}},
