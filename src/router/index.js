@@ -1,12 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
-import Home from '@/views/Home.vue'
-import BlogPosts from '@/views/BlogPosts.vue'
-import BlogPost from '@/views/BlogPost.vue'
-import About from '@/views/About.vue'
-import BlogPostsGreeting from "@/views/BlogPostsGreeting.vue";
-import Ads from "@/views/Ads.vue";
-import Login from "@/views/Login.vue";
-import MainLayout from "@/views/MainLayout.vue";
+
+
 import { isAuthenticated } from "@/apis/auth";
 
 const router = createRouter({
@@ -29,35 +23,35 @@ const router = createRouter({
         {
             path: '/',
             name: 'mainLayout',
-            component: MainLayout,
+            component: () => import('@/views/MainLayout.vue'),
             redirect: {name: 'home'},
             children: [
-                        {path: '/home', name:'home', component: Home, meta: {requiresAuth: false}},
-        {path: '/blogPosts', name:'blogPosts', component: BlogPosts,
+                        {path: '/home', name:'home', component: () => import('@/views/Home.vue'), meta: {requiresAuth: false}},
+        {path: '/blogPosts', name:'blogPosts', component: () => import('@/views/BlogPosts.vue'),
             meta: {
                 enterAnimation: 'animate__animated animate__bounceIn',
                 leaveAnimation: 'animate__animated animate__bounceOut',
             },
             redirect: {name: 'blogPostsGreeting'},
             children: [
-                {path: '', name: 'blogPostsGreeting', compoent: BlogPostsGreeting, meta: {requiresAuth: false}},
+                {path: '', name: 'blogPostsGreeting', component: () => import('@views/BlogPostsGreeting.vue'), meta: {requiresAuth: false}},
                 {path: '/blogPosts/:id(\\d+)', name:'blogPost', components: {
-                    default: BlogPost,
-                    sidebar: Ads, 
+                    default: () => import('@/views/BlogPost.vue'),
+                    sidebar: () => import('@/views/Ads.vue'), 
                 }, meta: {requiresAuth: true}},
         ]},
-        {path: '/about', name:'about', component: About, meta:{requiresAuth: false, scrollToElement: '.blog-posts-layout'}},                
+        {path: '/about', name:'about', component: () => import('@/views/About.vue'), meta:{requiresAuth: false, scrollToElement: '.blog-posts-layout'}},                
             ]
         },
         {
             path:'/login',
             name:'login',
-            component: Login,
+            component: () => import('@/views/Login.vue'),
             meta: {requiresAuth: false}
         },
         {path : '/:pathMatch(.*)*',
         name : 'notFound',
-        compoent: NotFound,
+        compoent: () => import('@/views/NotFound.vue'),
         meta: {requiresAuth: false}
     },
     ],

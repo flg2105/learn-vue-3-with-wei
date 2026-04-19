@@ -10,7 +10,7 @@
 </template>
 
 <script setup>
-import api from '@/api/blogPosts';
+import api from '@/apis/blogPosts'
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 

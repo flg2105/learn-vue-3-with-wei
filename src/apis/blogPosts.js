@@ -24,3 +24,4 @@ const findById = async (id) => {
     }
 }
 
+export default { findAll, findById }
