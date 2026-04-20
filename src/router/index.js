@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 
-import { isAuthenticated } from "@/apis/auth";
+import { isAuthenticated, getUserRole } from "@/apis/auth";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -26,9 +26,11 @@ const router = createRouter({
             component: () => import('@/views/MainLayout.vue'),
             redirect: {name: 'home'},
             children: [
-                        {path: '/home', name:'home', component: () => import('@/views/Home.vue'), meta: {requiresAuth: false}},
+                        {path: '/home', name:'home', component: () => import('@/views/Home.vue'), meta: {requiresAuth: false, title: 'Home', isNavLink: true}},
         {path: '/blogPosts', name:'blogPosts', component: () => import('@/views/BlogPosts.vue'),
             meta: {
+                title: 'Blog Posts',
+                isNavLink: true,
                 enterAnimation: 'animate__animated animate__bounceIn',
                 leaveAnimation: 'animate__animated animate__bounceOut',
             },
@@ -40,7 +42,7 @@ const router = createRouter({
                     sidebar: () => import('@/views/Ads.vue'), 
                 }, meta: {requiresAuth: true}},
         ]},
-        {path: '/about', name:'about', component: () => import('@/views/About.vue'), meta:{requiresAuth: false, scrollToElement: '.blog-posts-layout'}},                
+        {path: '/about', name:'about', component: () => import('@/views/About.vue'), meta:{requiresAuth: false, title: 'About', isNavLink: true, scrollToElement: '.blog-posts-layout'}},                
             ]
         },
         {
@@ -61,6 +63,11 @@ router.beforeEach((to, from) => {
     console.log(from.name, '->', to.name)
     if(to.meta.requiresAuth && !isAuthenticated.value) {
         return {name: 'login', query: {redirect: to.fullPath}}
+    }
+
+    const userRole = getUserRole()
+    if(to.meta.roles && !to.meta.roles.includes(userRole)) {
+        return {name: 'home'}
     }
 }) 
 

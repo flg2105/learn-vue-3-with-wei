@@ -1,14 +1,16 @@
 <template>
     <div class="login-container">
         <h2>Login</h2>
-        <form @sumbit.prevent="handleLogin" class="login-form">
+        <form @submit.prevent="handleLogin" class="login-form">
             <div class="form-group">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" v-model="username" required placeholder="Enter your username">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" v-model="username" required
+                    placeholder="Enter your username">
             </div>
             <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" v-mode="password" required placeholder="Enter your password">    
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" v-model="password" required
+                    placeholder="Enter your password">
             </div>
             <button type="submit" class="login-button">Login</button>
         </form>
@@ -16,24 +18,36 @@
 </template>
 
 <script setup>
-import { login } from '@/apis/auth'
-import { ref } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { login, getUserRole } from '@/apis/auth'
+import { ref } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { vipRoute } from '@/router/dynamicRoutes'
+import { useNavStore } from '@/stores/navStore'
 
 const username = ref('')
 const password = ref('')
+
 const router = useRouter()
 const route = useRoute()
+
+const { updateNavRoutes } = useNavStore()
 
 async function handleLogin() {
     try {
         await login(username.value, password.value)
 
-        const redirectPath = route.query.redirect || {name: 'home'}
+        const userRole = getUserRole()
+
+        if (userRole === 'vip' &&
+            !router.hasRoute('vipExclusive')) {
+            router.addRoute('mainLayout', vipRoute)
+            updateNavRoutes()
+        }
+
+        const redirectPath = route.query.redirect || { name: 'home' }
         router.replace(redirectPath)
     } catch (error) {
         console.error(error)
-        
     }
 }
 </script>
